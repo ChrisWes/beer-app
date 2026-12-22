@@ -114,7 +114,10 @@ function mapStyleCategory(style) {
 function parseCheckins(html) {
   const checkins = []
   const seen = new Set()
-  const blocks = html.split('data-checkin-id="').slice(1)
+  // Split on each check-in's container div. Don't split on data-checkin-id:
+  // logged-in pages repeat it on the Comment/Toast/Post buttons, which cuts
+  // data-gregtime off into a separate fragment and leaves drank_at null.
+  const blocks = html.split('id="checkin_').slice(1)
 
   for (const b of blocks) {
     const checkin_id = b.match(/^(\d+)"/)?.[1] ?? null
